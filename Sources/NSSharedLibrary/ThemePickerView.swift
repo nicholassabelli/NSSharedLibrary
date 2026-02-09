@@ -10,7 +10,7 @@ public struct ThemePickerView: View {
     public var body: some View {
         NavigationStack {
             Form {
-					MyTipView(tip: ThemeCustomizationTip())
+				MyTipView(tip: ThemeCustomizationTip())
 
                 Section("Appearance") {
                     Picker("Theme", selection: Binding(
@@ -22,9 +22,9 @@ public struct ThemePickerView: View {
                         }
                     }
 #if os(macOS)
-						.pickerStyle(.radioGroup)
+					.pickerStyle(.radioGroup)
 #else
-						.pickerStyle(.segmented)
+					.pickerStyle(.segmented)
 #endif
                 }
 
@@ -74,7 +74,7 @@ public struct ThemePickerView: View {
                 }
             }
             .navigationTitle("Theme")
-				.formStyle(.grouped)
+			.formStyle(.grouped)
         }
         .preferredColorScheme(settings.theme.colorScheme)
         .tint(settings.accent.color)
@@ -98,7 +98,7 @@ private struct MyTipView: View {
 				view.tipBackground(.white)
 			}
 #endif
-		}
+	}
 }
 
 private struct ThemeCustomizationTip: Tip {
@@ -118,14 +118,14 @@ private struct ThemeCustomizationTip: Tip {
 #Preview("System / Blue") {
     ThemePickerView()
         .environmentObject(ThemeSettings())
-			.task {
-				try? Tips.resetDatastore()
+		.task {
+			try? Tips.resetDatastore()
 
-				try? Tips.configure([
-					.displayFrequency(.immediate),
-					.datastoreLocation(.applicationDefault)
-				])
-			}
+			try? Tips.configure([
+				.displayFrequency(.immediate),
+				.datastoreLocation(.applicationDefault)
+			])
+		}
 }
 
 #Preview("Light / Orange") {
@@ -134,14 +134,14 @@ private struct ThemeCustomizationTip: Tip {
     settings.updateAccent(.orange)
     return ThemePickerView()
         .environmentObject(settings)
-			.task {
-				try? Tips.resetDatastore()
+		.task {
+			try? Tips.resetDatastore()
 
-				try? Tips.configure([
-					.displayFrequency(.immediate),
-					.datastoreLocation(.applicationDefault)
-				])
-			}
+			try? Tips.configure([
+				.displayFrequency(.immediate),
+				.datastoreLocation(.applicationDefault)
+			])
+		}
 }
 
 #Preview("Dark / Purple") {
@@ -150,12 +150,12 @@ private struct ThemeCustomizationTip: Tip {
     settings.updateAccent(.purple)
     return ThemePickerView()
         .environmentObject(settings)
-			.task {
-				try? Tips.resetDatastore()
+		.task {
+			try? Tips.resetDatastore()
 
-				try? Tips.configure([
-					.displayFrequency(.immediate),
-					.datastoreLocation(.applicationDefault)
-				])
-			}
+			try? Tips.configure([
+				.displayFrequency(.immediate),
+				.datastoreLocation(.applicationDefault)
+			])
+		}
 }
