@@ -1,13 +1,17 @@
 import SwiftUI
+import TipKit
 
 public struct ThemePickerView: View {
     @EnvironmentObject private var settings: ThemeSettings
+	@Environment(\.colorScheme) var colorScheme
 
     public init() {}
 
     public var body: some View {
         NavigationStack {
             Form {
+					MyTipView(tip: ThemeCustomizationTip())
+
                 Section("Appearance") {
                     Picker("Theme", selection: Binding(
                         get: { settings.theme },
@@ -17,10 +21,14 @@ public struct ThemePickerView: View {
                             Text(option.title).tag(option)
                         }
                     }
-                    .pickerStyle(.segmented)
+#if os(macOS)
+						.pickerStyle(.radioGroup)
+#else
+						.pickerStyle(.segmented)
+#endif
                 }
 
-                Section("Accent Color") {
+                Section("Accent Colour") {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 44))], spacing: 12) {
                         ForEach(AccentOption.allCases) { option in
                             Button {
@@ -65,16 +73,59 @@ public struct ThemePickerView: View {
                     .padding(.vertical, 4)
                 }
             }
-            .navigationTitle("Theme Picker")
+            .navigationTitle("Theme")
+				.formStyle(.grouped)
         }
         .preferredColorScheme(settings.theme.colorScheme)
         .tint(settings.accent.color)
     }
 }
 
+private struct MyTipView: View {
+	@EnvironmentObject private var settings: ThemeSettings
+	@Environment(\.colorScheme) var colorScheme
+	var tip: any Tip
+
+	var body: some View {
+		let isDark = colorScheme == .dark || settings.theme == .dark
+
+		TipView(tip)
+			.listRowInsets(EdgeInsets())
+#if os(macOS)
+			.padding(-10)
+#else
+			.if(!isDark) { view in
+				view.tipBackground(.white)
+			}
+#endif
+		}
+}
+
+private struct ThemeCustomizationTip: Tip {
+    var title: Text {
+        Text("Theme Customization")
+    }
+
+    var message: Text? {
+        Text("Personalize the app's look and feel to match your style.")
+    }
+
+    var image: Image? {
+        Image(systemName: "macwindow.on.rectangle")
+    }
+}
+
 #Preview("System / Blue") {
     ThemePickerView()
         .environmentObject(ThemeSettings())
+			.task {
+				try? Tips.resetDatastore()
+
+				try? Tips.configure([
+					.displayFrequency(.immediate),
+					.datastoreLocation(.applicationDefault)
+				])
+			}
 }
 
 #Preview("Light / Orange") {
@@ -83,6 +134,14 @@ public struct ThemePickerView: View {
     settings.updateAccent(.orange)
     return ThemePickerView()
         .environmentObject(settings)
+			.task {
+				try? Tips.resetDatastore()
+
+				try? Tips.configure([
+					.displayFrequency(.immediate),
+					.datastoreLocation(.applicationDefault)
+				])
+			}
 }
 
 #Preview("Dark / Purple") {
@@ -91,4 +150,12 @@ public struct ThemePickerView: View {
     settings.updateAccent(.purple)
     return ThemePickerView()
         .environmentObject(settings)
+			.task {
+				try? Tips.resetDatastore()
+
+				try? Tips.configure([
+					.displayFrequency(.immediate),
+					.datastoreLocation(.applicationDefault)
+				])
+			}
 }
