@@ -1,6 +1,6 @@
 //
 //  File.swift
-//  NSSharedLibrary
+//  NNSSharedLibrary
 //
 //  Created by Nicholas Sabelli on 2026-02-08.
 //
